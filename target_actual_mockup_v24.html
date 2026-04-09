@@ -1,0 +1,335 @@
+
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Mockup Στοχοθέτησης Φαρμακείου</title>
+<style>
+:root{--bg:#f4f8fc;--card:#fff;--line:#dce7f1;--text:#17324a;--muted:#698399;--blue:#2f80ed;--blue-soft:#eaf3ff;--green:#1f9d67;--green-soft:#e9f8f0;--red:#d64545;--red-soft:#fdeeee;--yellow:#d98a00;--yellow-soft:#fff5dd;--shadow:0 12px 28px rgba(21,52,84,.08);--radius:18px}
+*{box-sizing:border-box} body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--text)}
+.wrap{max-width:1540px;margin:0 auto;padding:22px}
+h1{margin:0 0 6px;font-size:28px}.sub{color:var(--muted);margin-bottom:18px;line-height:1.45}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.page-tabs,.seg,.toolbar,.trend-mode,.chips{display:flex;gap:8px;flex-wrap:wrap}
+.page-tabs{margin:0 0 16px}.page-tabs button{min-width:220px}
+.filters{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin-bottom:16px}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:16px}
+.filter-card,.panel,.kpi{padding:16px}.scope-card{padding:18px 20px;margin-bottom:16px}
+.filter-card label,.kpi .label,.scope-label{display:block;font-size:12px;color:var(--muted);font-weight:800;text-transform:uppercase;letter-spacing:.04em}
+th{font-size:12px;color:var(--muted);font-weight:800;text-transform:uppercase;letter-spacing:.04em;white-space:nowrap}
+select,button{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;font:inherit;color:var(--text)}
+select[multiple]{min-height:190px;padding:8px}
+button{cursor:pointer;font-weight:700;background:linear-gradient(180deg,#fff,#f7fbff)} button.active{background:var(--blue-soft);border-color:#9ec5ff;color:var(--blue)}
+.seg button{flex:1}.toolbar button,.trend-mode button{width:auto}
+.helper,.small,.footer-note{font-size:12px;color:var(--muted);line-height:1.45}.chips{margin-top:10px}.chip{padding:6px 10px;border-radius:999px;background:#eef4f8;color:#42627d;font-size:12px;font-weight:700}
+.scope-title{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:14px}.scope-title h3,.panel h3{margin:0}.scope-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}.scope-item{background:#f8fbfe;border:1px solid #e5eef7;border-radius:14px;padding:12px 14px;min-height:86px}.scope-value{font-size:16px;font-weight:800;line-height:1.35;margin-top:8px}.scope-sub{margin-top:7px;font-size:12px;color:var(--muted);line-height:1.35}
+.kpi .value{font-size:36px;font-weight:800;margin-top:10px}.subline{display:flex;justify-content:space-between;gap:10px;margin-top:8px;font-size:13px;color:var(--muted)}.subline strong{font-size:15px;color:var(--text)}.subline.primary{padding-top:8px;border-top:1px solid #edf3f8}.subline.primary strong{font-size:17px}
+.pill{display:inline-block;padding:5px 8px;border-radius:999px;font-size:12px;font-weight:700}.sales-pos{background:var(--blue-soft);color:var(--blue)}.target-pos{background:var(--green-soft);color:var(--green)}.pos{background:var(--green-soft);color:var(--green)}.neg{background:var(--red-soft);color:var(--red)}.neu{background:#eef4f8;color:#5f7488}.warn{background:var(--yellow-soft);color:var(--yellow)}
+.section-title{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}.brand-badge{padding:8px 10px;border-radius:999px;background:var(--blue-soft);color:var(--blue);font-weight:700;font-size:12px}
+.drill-helper{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#f7fbff;border:1px dashed #cfe1f6;border-radius:12px;padding:10px 12px;margin:8px 0 14px;color:var(--muted);font-size:12px}.drill-helper strong{color:var(--text)}.brand-close{border:1px solid #cfe1f6;background:#fff;border-radius:10px;padding:7px 10px;font-weight:700;color:var(--blue);cursor:pointer}
+.category-strips{display:flex;flex-direction:column;gap:14px}.cat-strip{display:grid;grid-template-columns:220px 170px minmax(340px,1fr) 120px;gap:14px;align-items:center;padding:12px 10px;border-bottom:1px solid var(--line);border-radius:14px}.cat-strip.clickable{cursor:pointer;transition:.18s ease}.cat-strip.clickable:hover{background:#f7fbff}.cat-strip.active{background:#eef6ff;border:1px solid #bfd7f4;box-shadow:0 6px 14px rgba(47,128,237,.08)}.cat-strip.total{background:linear-gradient(180deg,#f4f8fd,#eaf2fb);border:2px solid #9fbfe4;box-shadow:0 8px 20px rgba(47,128,237,.08);margin-top:10px;padding:14px 16px}
+.cat-head{display:flex;justify-content:space-between;align-items:center;gap:10px}.cat-name{font-weight:800;font-size:15px}.cat-drill{font-size:11px;font-weight:700;color:var(--blue);background:#eef6ff;border:1px solid #cfe1f6;border-radius:999px;padding:4px 8px;white-space:nowrap}
+.cat-sales{font-size:18px;font-weight:800}.cat-sales-sub{font-size:12px;color:var(--muted);margin-top:5px}.share-wrap{margin-top:8px}.share-top{display:flex;justify-content:space-between;gap:10px;font-size:11px;color:var(--muted);margin-bottom:4px}.share-track{height:8px;border-radius:999px;background:#edf3f8;overflow:hidden}.share-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,#8fb3d9,#5f8fc8)}
+.growth-zone{display:grid;grid-template-columns:76px 1fr 76px;gap:10px;align-items:center}.growth-metric,.ach-metric{text-align:right}.growth-metric .big,.ach-metric .big{font-size:28px;font-weight:800;line-height:1}.growth-metric .small,.ach-metric .small{font-size:12px;color:var(--muted);margin-top:6px}.growth-big{color:var(--blue)}.target-big{color:var(--green)}.ach-big.pos{color:var(--green)}.ach-big.neg{color:var(--red)}.ach-big.neu{color:var(--yellow)}
+.dumbbell{position:relative;height:34px}.dumbbell-line{position:absolute;left:0;right:0;top:16px;height:4px;background:#e8eff6;border-radius:999px}.dumbbell-zero{position:absolute;top:7px;bottom:3px;width:1px;background:#c7d4e2}.dumbbell-target,.dumbbell-actual{position:absolute;top:8px;width:16px;height:16px;border-radius:50%;transform:translateX(-50%)}.dumbbell-target{background:#fff;border:3px solid var(--green);box-shadow:0 0 0 3px var(--green-soft)}.dumbbell-actual.pos{background:var(--blue);border:2px solid #fff;box-shadow:0 0 0 3px var(--blue-soft)}.dumbbell-actual.neg{background:var(--red);border:2px solid #fff;box-shadow:0 0 0 3px #fdeeee}.dumbbell-labels{position:absolute;left:0;right:0;bottom:-2px;display:flex;justify-content:space-between;font-size:11px;color:var(--muted)}
+.stack-gap{margin-bottom:16px} table{width:100%;border-collapse:collapse} th,td{padding:10px;border-bottom:1px solid var(--line);text-align:right;font-size:14px} th:first-child,td:first-child{text-align:left} tr:hover td{background:#fbfdff}.target-text{color:var(--green);font-weight:800}.sales-text{color:var(--blue);font-weight:800}.hidden{display:none !important}.page{display:none}.page.active{display:block}
+tr.total-row td{background:linear-gradient(180deg,#f4f8fd,#eaf2fb)!important;border-top:2px solid #9fbfe4;border-bottom:none;font-weight:800}
+.heatmap{overflow:auto}.heatmap table td.hm{min-width:64px;text-align:center;font-weight:700;border-radius:10px;border-bottom:none}.legend{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px;color:var(--muted);font-size:12px}.dot{width:16px;height:16px;border-radius:4px;display:inline-block}
+.trend-wrap{display:flex;flex-direction:column;gap:12px}.trend-svg{width:100%;height:340px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(180deg,#fcfdff,#f7fbff)}.trend-meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.trend-stat{padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:#fbfdff}.t-label{font-size:11px;color:var(--muted);font-weight:700;text-transform:uppercase}.t-value{font-size:18px;font-weight:800;margin-top:4px}.legend-line{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted)}.swatch-line{width:20px;height:0;border-top:3px solid}.swatch-initial{border-color:#1f9d67}.swatch-actual{border-color:#2f80ed}.swatch-ach{border-color:#d98a00}.swatch-var{border-color:#d64545}.swatch-growth{border-color:#2f80ed}.alert-box{padding:14px;border-radius:14px;background:linear-gradient(180deg,#f8fbff,#eef6ff);border:1px solid #d7e7fb}.alert-box ul{margin:8px 0 0 18px;padding:0}.alert-box li{margin:7px 0}
+.grid-2{display:grid;grid-template-columns:1.08fr 1fr;gap:16px;margin-bottom:16px}
+@media (max-width:1280px){.filters,.scope-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-2{grid-template-columns:1fr}} @media (max-width:980px){.cat-strip,.cat-strip.total{grid-template-columns:1fr;gap:8px}.growth-zone{grid-template-columns:68px 1fr 68px}.ach-metric{text-align:left}} @media (max-width:760px){.filters,.kpis,.scope-grid,.trend-meta{grid-template-columns:1fr}.page-tabs button{min-width:unset;flex:1}.wrap{padding:14px}h1{font-size:23px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Στοχοθέτηση Φαρμακείου</h1>
+  <div class="sub">Δυναμικό mockup στοχοθέτησης με έμφαση σε πωλήσεις, ανάπτυξη, αρχικό στόχο και επίτευξη. Η δεύτερη σελίδα συγκεντρώνει ξεχωριστά μόνο το κομμάτι της αναθεώρησης στόχου.</div>
+
+  <div class="page-tabs">
+    <button id="pageMainBtn" class="active" type="button">Βασική εικόνα απόδοσης</button>
+    <button id="pageRevisionBtn" type="button">Αναθεώρηση στόχου</button>
+  </div>
+
+  <div class="filters">
+    <div class="card filter-card"><label>Φαρμακεία / ΙΚΕ</label><select id="pharmacy" multiple></select><div class="helper">Μπορείς να επιλέξεις ΙΚΕ, μεμονωμένα υποκαταστήματα ή συνδυασμό.</div></div>
+    <div class="card filter-card"><label>Έτος</label><select id="year"></select></div>
+    <div class="card filter-card"><label>Μήνες</label><select id="months" multiple></select><div class="helper">Ctrl / Cmd για πολλαπλή επιλογή.</div><div class="toolbar" style="margin-top:8px"><button id="allMonthsBtn" type="button">Όλοι</button><button id="q1Btn" type="button">Q1</button><button id="q2Btn" type="button">Q2</button><button id="q3Btn" type="button">Q3</button><button id="q4Btn" type="button">Q4</button><button id="h1Btn" type="button">H1</button><button id="h2Btn" type="button">H2</button></div></div>
+    <div class="card filter-card"><label>Κατηγορίες</label><select id="categories" multiple></select><div class="helper">Επίλεξε 1 ή πολλές κατηγορίες.</div><div class="toolbar" style="margin-top:8px"><button id="allCategoriesBtn" type="button">Όλες</button><button id="commercialCoreBtn" type="button">Core set</button></div></div>
+    <div class="card filter-card"><label>Προβολή</label><div class="seg"><button id="viewPeriod" class="active" type="button">Επιλεγμένοι μήνες</button><button id="viewYtd" type="button">YTD έως τελευταίο μήνα</button></div><div class="chips"><span class="chip" id="rangeChip">Περίοδος: -</span><span class="chip" id="catsChip">Κατηγορίες: -</span></div><div class="toolbar" style="margin-top:10px"><button id="resetBtn" type="button">Επαναφορά φίλτρων</button></div></div>
+  </div>
+
+  <div class="card scope-card">
+    <div class="scope-title">
+      <div><h3>Επιλεγμένο scope ανάλυσης</h3><div class="small">Σύνοψη των φίλτρων που καθορίζουν όλα τα δεδομένα που εμφανίζονται παρακάτω.</div></div>
+      <div class="small" id="scopeFocusNote">Βάση προβολής: -</div>
+    </div>
+    <div class="scope-grid">
+      <div class="scope-item"><div class="scope-label">Φαρμακεία / ΙΚΕ</div><div class="scope-value" id="scopePharmacies">-</div><div class="scope-sub" id="scopePharmaciesSub">-</div></div>
+      <div class="scope-item"><div class="scope-label">Έτος & Προβολή</div><div class="scope-value" id="scopeYearView">-</div><div class="scope-sub" id="scopePageSub">-</div></div>
+      <div class="scope-item"><div class="scope-label">Μήνες</div><div class="scope-value" id="scopeMonths">-</div><div class="scope-sub" id="scopeMonthsSub">-</div></div>
+      <div class="scope-item"><div class="scope-label">Κατηγορίες</div><div class="scope-value" id="scopeCategories">-</div><div class="scope-sub" id="scopeCategoriesSub">-</div></div>
+      <div class="scope-item"><div class="scope-label">Εστίαση</div><div class="scope-value" id="scopeFocus">-</div><div class="scope-sub" id="scopeFocusSub">-</div></div>
+    </div>
+  </div>
+
+  <div id="pageMain" class="page active">
+    <div class="kpis">
+      <div class="card kpi"><div class="label">Πωλήσεις</div><div class="value" id="mainKpiGrowthPct">-</div><div class="subline primary"><span>Πωλήσεις</span><strong id="mainKpiActual">-</strong></div><div class="subline"><span>Διαφορά από πέρυσι</span><strong id="mainKpiGrowthEuro">-</strong></div></div>
+      <div class="card kpi"><div class="label">Στόχος ανάπτυξης</div><div class="value target-big" id="mainKpiTargetGrowthPct">-</div><div class="subline primary"><span>Στόχος</span><strong id="mainKpiInitial">-</strong></div><div class="subline"><span>Πέρυσι</span><strong id="mainKpiLy">-</strong></div></div>
+      <div class="card kpi"><div class="label">Επίτευξη στόχου</div><div class="value" id="mainKpiAchInitial">-</div><div class="subline primary"><span>Πωλήσεις</span><strong id="mainKpiAchActual">-</strong></div><div class="subline"><span>Διαφορά από στόχο</span><strong id="mainKpiVarInitial">-</strong></div></div>
+    </div>
+
+    <div class="card panel" style="margin-bottom:16px">
+      <h3>Απόδοση κατηγοριών</h3>
+      <div class="small">Σειρά ανάγνωσης ανά κατηγορία: πωλήσεις, ανάπτυξη, στόχος ανάπτυξης, επίτευξη στόχου. Οι γραμμές ταξινομούνται από τον μεγαλύτερο τζίρο. Πάτησε μία κατηγορία για drill-down στις μάρκες.</div>
+      <div id="categoryDrillStatus" class="drill-helper"></div>
+      <div id="mainPerformanceChart" class="category-strips"></div>
+    </div>
+
+    <div class="card panel hidden" id="brandDrilldownPanel" style="margin-bottom:16px">
+      <div class="section-title"><h3 id="brandDrilldownTitle">Μάρκες κατηγορίας</h3><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><div class="brand-badge" id="brandScopeBadge">Κατηγορία: -</div><button class="brand-close" id="brandCloseBtn" type="button">Κλείσιμο drill-down</button></div></div>
+      <div class="small" id="brandDrilldownHelp">Εμφανίζεται μόνο όταν πατήσεις μία κατηγορία στο visual «Απόδοση κατηγοριών».</div>
+      <div id="brandTable"></div>
+    </div>
+
+    <div class="card panel stack-gap"><h3>Αναλυτικός πίνακας κατηγοριών</h3><div class="small">Βασική λειτουργική εικόνα με πωλήσεις, ανάπτυξη, στόχο ανάπτυξης και επίτευξη.</div><div id="categoryTable"></div></div>
+
+    <div class="card panel heatmap" style="margin-bottom:16px"><h3>Heatmap επίτευξης ανά μήνα</h3><div class="small">Γραμμές = επιλεγμένες κατηγορίες, στήλες = μήνες έτους.</div><div id="heatmap"></div><div class="legend"><span><span class="dot" style="background:#c93d3d"></span> &lt; 90%</span><span><span class="dot" style="background:#ef9a9a"></span> 90–95%</span><span><span class="dot" style="background:#ffe69a"></span> 95–100%</span><span><span class="dot" style="background:#9be0b8"></span> 100–105%</span><span><span class="dot" style="background:#2f9d67"></span> &gt; 105%</span></div></div>
+
+    <div class="card panel" style="margin-top:16px"><div class="section-title"><h3>Πορεία ανά μήνα</h3><div class="brand-badge" id="trendScopeBadge">Πορεία: -</div></div><div class="small">Δείχνει την πορεία της περιόδου αφού πρώτα δεις τις κατηγορίες και τις μάρκες.</div><div class="trend-mode"><button id="trendModeCompare" class="active" type="button">Στόχος vs Πωλήσεις</button><button id="trendModeAch" type="button">Επίτευξη %</button><button id="trendModeVar" type="button">Διαφορά €</button><button id="trendModeGrowth" type="button">Ανάπτυξη %</button></div><div class="trend-wrap"><div style="display:flex;gap:16px;flex-wrap:wrap" id="trendLegend"></div><div id="trendChart"></div><div id="trendMeta" class="trend-meta"></div></div></div>
+  </div>
+
+  <div id="pageRevision" class="page">
+    <div class="kpis">
+      <div class="card kpi"><div class="label">Πωλήσεις</div><div class="value" id="revKpiGrowthPct">-</div><div class="subline primary"><span>Πωλήσεις</span><strong id="revKpiActual">-</strong></div><div class="subline"><span>Διαφορά από πέρυσι</span><strong id="revKpiGrowthEuro">-</strong></div></div>
+      <div class="card kpi"><div class="label">Αναθεώρηση στόχου</div><div class="value target-big" id="revKpiTargetChangePct">-</div><div class="subline primary"><span>Νέος στόχος</span><strong id="revKpiRevised">-</strong></div><div class="subline"><span>Αρχικός στόχος</span><strong id="revKpiInitial">-</strong></div></div>
+      <div class="card kpi"><div class="label">Επίτευξη νέου στόχου</div><div class="value" id="revKpiAchRevised">-</div><div class="subline primary"><span>Πωλήσεις</span><strong id="revKpiAchActual">-</strong></div><div class="subline"><span>Διαφορά από νέο στόχο</span><strong id="revKpiVarRevised">-</strong></div></div>
+    </div>
+
+    <div class="card panel" style="margin-bottom:16px">
+      <h3>Αναθεώρηση κατηγοριών</h3>
+      <div class="small">Σειρά ανάγνωσης ανά κατηγορία: πωλήσεις, αρχικός στόχος, νέος στόχος, μεταβολή στόχου, επίτευξη νέου στόχου. Οι γραμμές ταξινομούνται από τον μεγαλύτερο τζίρο.</div>
+      <div id="revisionPerformanceChart" class="category-strips"></div>
+    </div>
+
+    <div class="card panel stack-gap"><h3>Αναλυτικός πίνακας αναθεώρησης</h3><div class="small">Συγκρίνει ανά κατηγορία τον αρχικό στόχο, τον νέο στόχο, τις πωλήσεις και τη μεταβολή του στόχου.</div><div id="revisionTable"></div></div>
+  </div></div>
+</div>
+
+<script>
+const monthNames=['Ιαν','Φεβ','Μαρ','Απρ','Μαϊ','Ιουν','Ιουλ','Αυγ','Σεπ','Οκτ','Νοε','Δεκ'];
+const years=[2026];
+const categoryList=['ΦΑΡΜΑΚΑ rX','OTC','ΒΡΕΦΙΚΑ','ΔΙΑΦΟΡΑ','ΕΝΑΛΛΑΚΤΙΚΕΣ ΘΕΡΑΠΕΙΕΣ','ΕΠΙΔΕΣΜΙΚΑ-ΟΡΘΟΠΕΔΙΚΑ','ΚΑΛΛΥΝΤΙΚΑ','ΟΔΟΝΤΙΑΤΡΙΚΑ','ΣΥΜΠΛΗΡΩΜΑΤΑ','ΤΟΠΙΚΟΙ ΚΩΔΙΚΟΙ','ΥΓΕΙΟΝ ΥΛ.-ΔΙΑΓΝΩΣΤΙΚΑ'];
+const coreSet=['ΚΑΛΛΥΝΤΙΚΑ','ΣΥΜΠΛΗΡΩΜΑΤΑ','OTC'];
+const pharmacyHierarchy={'ΙΚΕ 1':Array.from({length:10},(_,i)=>`ΙΚΕ 1 / Υποκατάστημα ${i+1}`),'ΙΚΕ 2':Array.from({length:10},(_,i)=>`ΙΚΕ 2 / Υποκατάστημα ${i+1}`),'ΙΚΕ 3':Array.from({length:10},(_,i)=>`ΙΚΕ 3 / Υποκατάστημα ${i+1}`)};
+const ikeGroups=Object.keys(pharmacyHierarchy);
+const leafPharmacies=Object.values(pharmacyHierarchy).flat();
+const baseByCategory={'ΦΑΡΜΑΚΑ rX':92000,'OTC':51000,'ΒΡΕΦΙΚΑ':17000,'ΔΙΑΦΟΡΑ':9000,'ΕΝΑΛΛΑΚΤΙΚΕΣ ΘΕΡΑΠΕΙΕΣ':14500,'ΕΠΙΔΕΣΜΙΚΑ-ΟΡΘΟΠΕΔΙΚΑ':12000,'ΚΑΛΛΥΝΤΙΚΑ':41000,'ΟΔΟΝΤΙΑΤΡΙΚΑ':11000,'ΣΥΜΠΛΗΡΩΜΑΤΑ':36000,'ΤΟΠΙΚΟΙ ΚΩΔΙΚΟΙ':15000,'ΥΓΕΙΟΝ ΥΛ.-ΔΙΑΓΝΩΣΤΙΚΑ':13500};
+const categoryTargetGrowth={'ΦΑΡΜΑΚΑ rX':0.055,'OTC':0.082,'ΒΡΕΦΙΚΑ':0.072,'ΔΙΑΦΟΡΑ':0.038,'ΕΝΑΛΛΑΚΤΙΚΕΣ ΘΕΡΑΠΕΙΕΣ':0.094,'ΕΠΙΔΕΣΜΙΚΑ-ΟΡΘΟΠΕΔΙΚΑ':0.061,'ΚΑΛΛΥΝΤΙΚΑ':0.118,'ΟΔΟΝΤΙΑΤΡΙΚΑ':0.069,'ΣΥΜΠΛΗΡΩΜΑΤΑ':0.129,'ΤΟΠΙΚΟΙ ΚΩΔΙΚΟΙ':0.030,'ΥΓΕΙΟΝ ΥΛ.-ΔΙΑΓΝΩΣΤΙΚΑ':0.058};
+const categoryBrandPools={
+'ΦΑΡΜΑΚΑ rX':['Rx Brand 1','Rx Brand 2','Rx Brand 3','Rx Brand 4','Rx Brand 5','Rx Brand 6','Rx Brand 7','Rx Brand 8','Rx Brand 9','Rx Brand 10','Rx Brand 11','Rx Brand 12','Rx Brand 13','Rx Brand 14','Rx Brand 15','Rx Brand 16','Rx Brand 17','Rx Brand 18','Rx Brand 19','Rx Brand 20','Rx Brand 21','Rx Brand 22','Rx Brand 23','Rx Brand 24'],
+'OTC':['Bayer OTC','Johnson OTC','Sanofi OTC','GSK OTC','Perrigo OTC','Reckitt OTC','Haleon OTC','Boiron OTC','Uni-Pharma OTC','Lavipharm OTC','OTC Brand 11','OTC Brand 12','OTC Brand 13','OTC Brand 14','OTC Brand 15','OTC Brand 16','OTC Brand 17','OTC Brand 18','OTC Brand 19','OTC Brand 20','OTC Brand 21','OTC Brand 22','OTC Brand 23','OTC Brand 24'],
+'ΒΡΕΦΙΚΑ':['Frezylac','Chicco','Mustela Baby','Aptamil','Nan','Nestle Baby','Humana','Bepanthol Baby','Sebamed Baby','Weleda Baby','Bibs','Tommee Tippee','MAM','Canpol','NUK','Sudocrem Baby','Baby Brand 17','Baby Brand 18','Baby Brand 19','Baby Brand 20','Baby Brand 21','Baby Brand 22','Baby Brand 23','Baby Brand 24'],
+'ΔΙΑΦΟΡΑ':['Misc Brand 1','Misc Brand 2','Misc Brand 3','Misc Brand 4','Misc Brand 5','Misc Brand 6','Misc Brand 7','Misc Brand 8','Misc Brand 9','Misc Brand 10','Misc Brand 11','Misc Brand 12','Misc Brand 13','Misc Brand 14','Misc Brand 15','Misc Brand 16','Misc Brand 17','Misc Brand 18','Misc Brand 19','Misc Brand 20','Misc Brand 21','Misc Brand 22','Misc Brand 23','Misc Brand 24'],
+'ΕΝΑΛΛΑΚΤΙΚΕΣ ΘΕΡΑΠΕΙΕΣ':['Weleda','Heel','Boiron Alt','Aboca','Arkopharma','Vogel','Power Of Nature','Lanes Alt','Korres Herbals','Apivita Holistic','Alt Brand 11','Alt Brand 12','Alt Brand 13','Alt Brand 14','Alt Brand 15','Alt Brand 16','Alt Brand 17','Alt Brand 18','Alt Brand 19','Alt Brand 20','Alt Brand 21','Alt Brand 22','Alt Brand 23','Alt Brand 24'],
+'ΕΠΙΔΕΣΜΙΚΑ-ΟΡΘΟΠΕΔΙΚΑ':['Hansaplast Ortho','3M Medical','Hartmann','TensCare','DonJoy','Mobiak Care','Ortho Brand 7','Ortho Brand 8','Ortho Brand 9','Ortho Brand 10','Ortho Brand 11','Ortho Brand 12','Ortho Brand 13','Ortho Brand 14','Ortho Brand 15','Ortho Brand 16','Ortho Brand 17','Ortho Brand 18','Ortho Brand 19','Ortho Brand 20','Ortho Brand 21','Ortho Brand 22','Ortho Brand 23','Ortho Brand 24'],
+'ΚΑΛΛΥΝΤΙΚΑ':['Vichy','La Roche-Posay','Bioderma','Frezyderm','Apivita','Avene','Korres','Caudalie','Lierac','Nuxe','Uriage','Cerave','Ducray','A-Derma','Klorane','Bepanthol Derma','Beauty Brand 17','Beauty Brand 18','Beauty Brand 19','Beauty Brand 20','Beauty Brand 21','Beauty Brand 22','Beauty Brand 23','Beauty Brand 24'],
+'ΟΔΟΝΤΙΑΤΡΙΚΑ':['Intermed','Plac Away','Oral-B','Sensodyne','Parodontax','Elgydium','TePe','Jordan Oral','Curaprox','GUM','Dental Brand 11','Dental Brand 12','Dental Brand 13','Dental Brand 14','Dental Brand 15','Dental Brand 16','Dental Brand 17','Dental Brand 18','Dental Brand 19','Dental Brand 20','Dental Brand 21','Dental Brand 22','Dental Brand 23','Dental Brand 24'],
+'ΣΥΜΠΛΗΡΩΜΑΤΑ':['Lamberts','Power Health','Solgar','Vitabiotics','Lanes','Centrum','Uni-Pharma Vitamins','Quest','NOW','Garden of Life','Nature Made','Pharmaton','Supplement Brand 13','Supplement Brand 14','Supplement Brand 15','Supplement Brand 16','Supplement Brand 17','Supplement Brand 18','Supplement Brand 19','Supplement Brand 20','Supplement Brand 21','Supplement Brand 22','Supplement Brand 23','Supplement Brand 24'],
+'ΤΟΠΙΚΟΙ ΚΩΔΙΚΟΙ':['Local Brand 1','Local Brand 2','Local Brand 3','Local Brand 4','Local Brand 5','Local Brand 6','Local Brand 7','Local Brand 8','Local Brand 9','Local Brand 10','Local Brand 11','Local Brand 12','Local Brand 13','Local Brand 14','Local Brand 15','Local Brand 16','Local Brand 17','Local Brand 18','Local Brand 19','Local Brand 20','Local Brand 21','Local Brand 22','Local Brand 23','Local Brand 24'],
+'ΥΓΕΙΟΝ ΥΛ.-ΔΙΑΓΝΩΣΤΙΚΑ':['Omron','Accu-Chek','OneTouch','Beurer','Microlife','Roche Diagnostics','Contour','Ypsomed','Diagnostic Brand 9','Diagnostic Brand 10','Diagnostic Brand 11','Diagnostic Brand 12','Diagnostic Brand 13','Diagnostic Brand 14','Diagnostic Brand 15','Diagnostic Brand 16','Diagnostic Brand 17','Diagnostic Brand 18','Diagnostic Brand 19','Diagnostic Brand 20','Diagnostic Brand 21','Diagnostic Brand 22','Diagnostic Brand 23','Diagnostic Brand 24']};
+function seeded(key){let h=2166136261;for(let i=0;i<key.length;i++){h^=key.charCodeAt(i);h+=(h<<1)+(h<<4)+(h<<7)+(h<<8)+(h<<24)}return Math.abs(h>>>0)/4294967295}
+const euroFmt=new Intl.NumberFormat('el-GR',{style:'currency',currency:'EUR',maximumFractionDigits:0});
+const numFmt=new Intl.NumberFormat('el-GR');
+function euro(n){return euroFmt.format(n||0)}
+function plainPct(n){if(!isFinite(n)) return '—'; return (n*100).toFixed(1).replace('.',',')+'%'}
+function signedPct(n){if(!isFinite(n)) return '—'; const v=(n*100).toFixed(1).replace('.',',')+'%'; return n>0?`+${v}`:v}
+function sum(arr,key){return arr.reduce((a,b)=>a+(+b[key]||0),0)}
+function avg(arr,key){return arr.length?sum(arr,key)/arr.length:0}
+function klass(n){return n>0?'pos':n<0?'neg':'neu'}
+function achClass(v){return v>=1?'pos':v>=0.95?'neu':'neg'}
+function clamp(v,min,max){return Math.max(min,Math.min(max,v))}
+function selectedOptions(sel){return [...sel.options].filter(o=>o.selected).map(o=>o.value)}
+function setSelectValues(sel,values){[...sel.options].forEach(o=>o.selected=values.includes(o.value))}
+function lastMonthIndex(){return Math.max(...state.months.map(m=>monthNames.indexOf(m)).filter(x=>x>=0))}
+function periodMonths(){return state.view==='ytd'?monthNames.slice(0,lastMonthIndex()+1):[...state.months]}
+function expandPharmacySelection(vals){const s=new Set(); vals.forEach(v=>{ if(v.startsWith('GROUP::')) pharmacyHierarchy[v.replace('GROUP::','')].forEach(x=>s.add(x)); else s.add(v); }); return [...s] }
+function pharmacyLabel(vals){const groups=vals.filter(v=>v.startsWith('GROUP::')).map(v=>v.replace('GROUP::','')); const leaves=vals.filter(v=>!v.startsWith('GROUP::')); return [...groups,...leaves] }
+
+const pharmacyProfiles={
+  'ΙΚΕ 1':{growthBias:0.025,targetBias:0.012,volBias:1.10,label:'ισχυρή'},
+  'ΙΚΕ 2':{growthBias:-0.015,targetBias:0.006,volBias:0.98,label:'μικτή'},
+  'ΙΚΕ 3':{growthBias:-0.045,targetBias:-0.004,volBias:0.90,label:'πιεσμένη'}
+};
+const categoryMomentum={
+  'ΦΑΡΜΑΚΑ rX':-0.004,
+  'OTC':0.010,
+  'ΒΡΕΦΙΚΑ':-0.012,
+  'ΔΙΑΦΟΡΑ':-0.020,
+  'ΕΝΑΛΛΑΚΤΙΚΕΣ ΘΕΡΑΠΕΙΕΣ':0.018,
+  'ΕΠΙΔΕΣΜΙΚΑ-ΟΡΘΟΠΕΔΙΚΑ':0.004,
+  'ΚΑΛΛΥΝΤΙΚΑ':0.022,
+  'ΟΔΟΝΤΙΑΤΡΙΚΑ':-0.006,
+  'ΣΥΜΠΛΗΡΩΜΑΤΑ':0.030,
+  'ΤΟΠΙΚΟΙ ΚΩΔΙΚΟΙ':-0.028,
+  'ΥΓΕΙΟΝ ΥΛ.-ΔΙΑΓΝΩΣΤΙΚΑ':0.006
+};
+const monthPressure={
+  'Ιαν':-0.030,'Φεβ':-0.020,'Μαρ':0.010,'Απρ':0.018,'Μαϊ':0.015,
+  'Ιουν':0.028,'Ιουλ':0.040,'Αυγ':0.026,'Σεπ':0.012,'Οκτ':0.020,'Νοε':0.025,'Δεκ':0.030
+};
+const DATA=[];
+for(const p of leafPharmacies){
+  const ike = p.split(' / ')[0];
+  const profile = pharmacyProfiles[ike] || {growthBias:0,targetBias:0,volBias:1,label:'ουδέτερη'};
+  const branchVol = 0.86 + seeded('vol'+p)*0.34;
+  const branchExecution = (seeded('exec'+p)-0.5)*0.06;
+  for(const month of monthNames){
+    const season = 1 + (monthPressure[month]||0);
+    const monthShock = (seeded('mshock'+p+month)-0.5)*0.035;
+    for(const category of categoryList){
+      const cNoise = 0.90 + seeded(category+month+p)*0.24;
+      const lyCat = baseByCategory[category] * profile.volBias * branchVol * season * cNoise;
+
+      const targetGrowthCat = clamp(
+        categoryTargetGrowth[category] + profile.targetBias + (seeded('tcat'+p+category)-0.5)*0.03,
+        0.02, 0.16
+      );
+
+      const actualGrowthCat = clamp(
+        targetGrowthCat
+        + profile.growthBias
+        + categoryMomentum[category]
+        + branchExecution
+        + monthShock
+        + (seeded('acat'+p+month+category)-0.5)*0.08,
+        -0.12, 0.22
+      );
+
+      const initialTarget = lyCat * (1 + targetGrowthCat);
+      const revisedTarget = initialTarget * (0.93 + seeded('rev'+p+month+category)*0.13);
+      const actual = lyCat * (1 + actualGrowthCat);
+
+      const brands = categoryBrandPools[category];
+      const weights = brands.map((b,i)=>{
+        const leaderBias = i<5 ? 0.24 : i<10 ? 0.10 : i<15 ? -0.02 : -0.12;
+        const rand = (seeded('w'+category+b)-0.5)*0.10;
+        return Math.max(0.08, 1.0 - i*0.022 + leaderBias + rand);
+      });
+      const totalW = weights.reduce((a,b)=>a+b,0);
+
+      const brandRows = brands.map((brand,i)=>{
+        const share = weights[i]/totalW;
+        const lyBrand = lyCat * share;
+
+        const leaderTargetBias = i<4 ? 0.018 : i<10 ? 0.006 : i>19 ? -0.010 : 0;
+        const leaderActualBias = i<4 ? (seeded('topperf'+p+brand)-0.5)*0.06 + 0.010 : i>18 ? (seeded('tailperf'+p+brand)-0.5)*0.08 - 0.012 : (seeded('midperf'+p+brand)-0.5)*0.05;
+        const brandTargetGrowth = clamp(
+          targetGrowthCat + leaderTargetBias + (seeded('tg'+p+month+category+brand)-0.5)*0.05,
+          -0.01, 0.20
+        );
+        const brandActualGrowth = clamp(
+          brandTargetGrowth
+          + (actualGrowthCat - targetGrowthCat)
+          + leaderActualBias
+          + (seeded('ag'+p+month+category+brand)-0.5)*0.09,
+          -0.18, 0.28
+        );
+
+        const targetBrand = lyBrand * (1 + brandTargetGrowth);
+        const revisedBrand = targetBrand * (0.93 + seeded('revb'+p+month+category+brand)*0.14);
+        const actualBrand = lyBrand * (1 + brandActualGrowth);
+        return {brand,lyActual:lyBrand,initialTarget:targetBrand,revisedTarget:revisedBrand,actual:actualBrand};
+      });
+
+      const sumTarget = brandRows.reduce((a,b)=>a+b.initialTarget,0) || 1;
+      const sumRevised = brandRows.reduce((a,b)=>a+b.revisedTarget,0) || 1;
+      const sumActual = brandRows.reduce((a,b)=>a+b.actual,0) || 1;
+      const targetScale = initialTarget / sumTarget;
+      const revisedScale = revisedTarget / sumRevised;
+      const actualScale = actual / sumActual;
+
+      brandRows.forEach(row=>{
+        DATA.push({
+          year:2026,
+          pharmacy:p,
+          month,
+          category,
+          brand:row.brand,
+          lyActual:row.lyActual,
+          initialTarget:row.initialTarget*targetScale,
+          revisedTarget:row.revisedTarget*revisedScale,
+          actual:row.actual*actualScale
+        });
+      });
+    }
+  }
+}
+
+const els={};
+['pharmacy','year','months','categories','viewPeriod','viewYtd','allMonthsBtn','q1Btn','q2Btn','q3Btn','q4Btn','h1Btn','h2Btn','allCategoriesBtn','commercialCoreBtn','resetBtn','pageMainBtn','pageRevisionBtn','pageMain','pageRevision','trendModeCompare','trendModeAch','trendModeVar','trendModeGrowth','brandCloseBtn'].forEach(id=>els[id]=document.getElementById(id));
+const state={pharmacies:['GROUP::ΙΚΕ 1'],year:'2026',months:['Ιαν','Φεβ','Μαρ'],categories:[...coreSet],view:'period',page:'main',trendMode:'compare',focusCategory:null};
+
+function fillSelectors(){
+  els.pharmacy.innerHTML=[...ikeGroups.map(g=>`<option value="GROUP::${g}">${g}</option>`),...leafPharmacies.map(p=>`<option value="${p}">${p}</option>`)].join('');
+  els.year.innerHTML=years.map(y=>`<option value="${y}">${y}</option>`).join('');
+  els.months.innerHTML=monthNames.map(m=>`<option value="${m}">${m}</option>`).join('');
+  els.categories.innerHTML=categoryList.map(c=>`<option value="${c}">${c}</option>`).join('');
+}
+function syncSelectors(){setSelectValues(els.pharmacy,state.pharmacies); els.year.value=state.year; setSelectValues(els.months,state.months); setSelectValues(els.categories,state.categories)}
+function syncButtons(){['viewPeriod','viewYtd','trendModeCompare','trendModeAch','trendModeVar','trendModeGrowth','pageMainBtn','pageRevisionBtn'].forEach(id=>els[id].classList.remove('active')); (state.view==='period'?els.viewPeriod:els.viewYtd).classList.add('active'); ({compare:'trendModeCompare',ach:'trendModeAch',var:'trendModeVar',growth:'trendModeGrowth'})[state.trendMode] && els[({compare:'trendModeCompare',ach:'trendModeAch',var:'trendModeVar',growth:'trendModeGrowth'})[state.trendMode]].classList.add('active'); (state.page==='main'?els.pageMainBtn:els.pageRevisionBtn).classList.add('active'); els.pageMain.classList.toggle('active',state.page==='main'); els.pageRevision.classList.toggle('active',state.page==='revision');}
+function filteredRows(){const leaves=new Set(expandPharmacySelection(state.pharmacies)); const months=new Set(periodMonths()); const cats=new Set(state.categories); return DATA.filter(r=>r.year==state.year && leaves.has(r.pharmacy) && months.has(r.month) && cats.has(r.category));}
+function aggregateRows(rows){const ly=sum(rows,'lyActual'), initial=sum(rows,'initialTarget'), revised=sum(rows,'revisedTarget'), actual=sum(rows,'actual'); return {lyActual:ly,initialTarget:initial,revisedTarget:revised,actual,growth:actual-ly,growthPct:ly?actual/ly-1:0,targetGrowthPct:ly?initial/ly-1:0,achInitial:initial?actual/initial:0,achRevised:revised?actual/revised:0,varInitial:actual-initial,varRevised:actual-revised,targetChange:revised-initial};}
+function byCategory(rows){return state.categories.map(category=>{const rs=rows.filter(r=>r.category===category); return {category,...aggregateRows(rs)};}).sort((a,b)=>b.actual-a.actual)}
+function groupBrands(rows){const map=new Map(); rows.forEach(r=>{const k=r.brand; if(!map.has(k)) map.set(k,{brand:k,lyActual:0,initialTarget:0,revisedTarget:0,actual:0}); const x=map.get(k); x.lyActual+=r.lyActual; x.initialTarget+=r.initialTarget; x.revisedTarget+=r.revisedTarget; x.actual+=r.actual; }); return [...map.values()].map(x=>({...x,growth:x.actual-x.lyActual,growthPct:x.lyActual?x.actual/x.lyActual-1:0,targetGrowthPct:x.lyActual?x.initialTarget/x.lyActual-1:0,achInitial:x.initialTarget?x.actual/x.initialTarget:0,achRevised:x.revisedTarget?x.actual/x.revisedTarget:0})).sort((a,b)=>b.actual-a.actual)}
+function heatColor(v){ if(v<0.9) return '#c93d3d'; if(v<0.95) return '#ef9a9a'; if(v<1) return '#ffe69a'; if(v<1.05) return '#9be0b8'; return '#2f9d67'; }
+function performanceDumbbell(actualGrowth,targetGrowth){const min=-0.08,max=0.18; const ax=((clamp(actualGrowth,min,max)-min)/(max-min))*100; const tx=((clamp(targetGrowth,min,max)-min)/(max-min))*100; const zx=((0-min)/(max-min))*100; return `<div class="dumbbell"><div class="dumbbell-line"></div><div class="dumbbell-zero" style="left:${zx}%"></div><div class="dumbbell-target" style="left:${tx}%"></div><div class="dumbbell-actual ${actualGrowth>=0?'pos':'neg'}" style="left:${ax}%"></div><div class="dumbbell-labels"><span>-8%</span><span>+18%</span></div></div>`}
+function renderScope(total){const pharmLabels=pharmacyLabel(state.pharmacies); document.getElementById('scopeFocusNote').textContent=`Βάση προβολής: ${state.page==='main'?'Βασική εικόνα απόδοσης':'Αναθεώρηση στόχου'}`; document.getElementById('scopePharmacies').textContent=pharmLabels.slice(0,2).join(' · ') || '-'; document.getElementById('scopePharmaciesSub').textContent=pharmLabels.length>2?`και ${pharmLabels.length-2} ακόμη επιλογές`:`${expandPharmacySelection(state.pharmacies).length} υποκαταστήματα`; document.getElementById('scopeYearView').textContent=`${state.year} · ${state.view==='period'?'Επιλεγμένοι μήνες':'YTD έως τελευταίο μήνα'}`; document.getElementById('scopePageSub').textContent=state.page==='main'?'Βασική εικόνα απόδοσης':'Αναθεώρηση στόχου'; document.getElementById('scopeMonths').textContent=periodMonths().length===12?'Όλο το έτος':periodMonths().join(' · '); document.getElementById('scopeMonthsSub').textContent=`${periodMonths().length} μήνες`; document.getElementById('scopeCategories').textContent=state.categories.length<=2?state.categories.join(' · '):`${state.categories[0]} · ${state.categories[1]}`; document.getElementById('scopeCategoriesSub').textContent=`${state.categories.length} κατηγορίες`; document.getElementById('scopeFocus').textContent=state.focusCategory||'Χωρίς drill-down'; document.getElementById('scopeFocusSub').textContent=state.focusCategory?'Προβολή μαρκών επιλεγμένης κατηγορίας':'Συγκεντρωτική εικόνα'; document.getElementById('rangeChip').textContent=`Περίοδος: ${state.view==='period'?'Selected':'YTD'} · ${periodMonths().length} μήνες`; document.getElementById('catsChip').textContent=`Κατηγορίες: ${state.categories.length}`;}
+function renderMainKpis(total){document.getElementById('mainKpiGrowthPct').textContent=signedPct(total.growthPct); document.getElementById('mainKpiGrowthPct').className='value growth-big'; document.getElementById('mainKpiActual').textContent=euro(total.actual); document.getElementById('mainKpiGrowthEuro').textContent=euro(total.growth); document.getElementById('mainKpiGrowthEuro').className=total.growth>=0?'sales-text':'neg-text'; document.getElementById('mainKpiTargetGrowthPct').textContent=signedPct(total.targetGrowthPct); document.getElementById('mainKpiInitial').textContent=euro(total.initialTarget); document.getElementById('mainKpiLy').textContent=euro(total.lyActual); const achEl=document.getElementById('mainKpiAchInitial'); achEl.textContent=plainPct(total.achInitial); achEl.className='value '+achClass(total.achInitial); document.getElementById('mainKpiAchActual').textContent=euro(total.actual); document.getElementById('mainKpiVarInitial').textContent=euro(total.varInitial); document.getElementById('mainKpiVarInitial').className=total.varInitial>=0?'sales-text':'neg-text';}
+function renderPerformance(byCat,total){const status=document.getElementById('categoryDrillStatus'); status.innerHTML= state.focusCategory ? `<strong>Ενεργό drill-down:</strong> ${state.focusCategory}. Το section μαρκών εμφανίζεται ακριβώς από κάτω. <button class="brand-close" onclick="clearFocus()">Κλείσιμο drill-down</button>` : `<strong>Drill-down διαθέσιμο:</strong> Πάτησε οποιαδήποτε κατηγορία για να δεις μόνο τις μάρκες της συγκεκριμένης κατηγορίας.`; const maxSales=Math.max(...byCat.map(x=>x.actual),1); const rows=byCat.map(x=>`<div class="cat-strip clickable ${state.focusCategory===x.category?'active':''}" data-category="${x.category}"><div><div class="cat-head"><div class="cat-name">${x.category}</div><div class="cat-drill">Πάτησε για μάρκες</div></div></div><div><div class="cat-sales">${euro(x.actual)}</div><div class="cat-sales-sub">Πωλήσεις</div><div class="share-wrap"><div class="share-top"><span>Μερίδιο</span><strong>${plainPct(x.actual/total.actual)}</strong></div><div class="share-track"><div class="share-fill" style="width:${(x.actual/maxSales)*100}%"></div></div></div></div><div class="growth-zone"><div class="growth-metric"><div class="big growth-big">${signedPct(x.growthPct)}</div><div class="small">Ανάπτυξη</div></div>${performanceDumbbell(x.growthPct,x.targetGrowthPct)}<div class="growth-metric"><div class="big target-big">${signedPct(x.targetGrowthPct)}</div><div class="small">Στόχος</div></div></div><div class="ach-metric"><div class="big ach-big ${achClass(x.achInitial)}">${plainPct(x.achInitial)}</div><div class="small">Επίτευξη</div></div></div>`).join(''); document.getElementById('mainPerformanceChart').innerHTML=rows+`<div class="cat-strip total"><div><div class="cat-name">ΣΥΝΟΛΟ</div></div><div><div class="cat-sales">${euro(total.actual)}</div><div class="cat-sales-sub">Πωλήσεις</div><div class="share-wrap"><div class="share-top"><span>Μερίδιο</span><strong>${plainPct(1)}</strong></div><div class="share-track"><div class="share-fill" style="width:100%"></div></div></div></div><div class="growth-zone"><div class="growth-metric"><div class="big growth-big">${signedPct(total.growthPct)}</div><div class="small">Ανάπτυξη</div></div>${performanceDumbbell(total.growthPct,total.targetGrowthPct)}<div class="growth-metric"><div class="big target-big">${signedPct(total.targetGrowthPct)}</div><div class="small">Στόχος</div></div></div><div class="ach-metric"><div class="big ach-big ${achClass(total.achInitial)}">${plainPct(total.achInitial)}</div><div class="small">Επίτευξη</div></div></div>`; [...document.querySelectorAll('.cat-strip.clickable')].forEach(el=>el.addEventListener('click',()=>{state.focusCategory=el.dataset.category; render();}));}
+function renderBrandDrill(rows){const panel=document.getElementById('brandDrilldownPanel'); if(!state.focusCategory){panel.classList.add('hidden'); document.getElementById('brandTable').innerHTML=''; return;} const scoped=rows.filter(r=>r.category===state.focusCategory); const list=groupBrands(scoped); const top=list.slice(0,20); const others=list.slice(20); const othersRow=others.length?{brand:'Others',...aggregateRows(others.map(x=>({lyActual:x.lyActual,initialTarget:x.initialTarget,revisedTarget:x.revisedTarget,actual:x.actual})))}:null; const total=aggregateRows(scoped); document.getElementById('brandDrilldownTitle').textContent=`Μάρκες κατηγορίας: ${state.focusCategory}`; document.getElementById('brandScopeBadge').textContent=`Κατηγορία: ${state.focusCategory}`; document.getElementById('brandDrilldownHelp').textContent=`Drill-down από την κατηγορία «${state.focusCategory}».`; const finalRows=top.map(x=>({...x})); if(othersRow) finalRows.push(othersRow); document.getElementById('brandTable').innerHTML=`<table><thead><tr><th>Μάρκα</th><th>Πωλήσεις</th><th>Πωλήσεις πέρυσι</th><th>Ανάπτυξη €</th><th>Ανάπτυξη %</th><th>Στόχος ανάπτυξης %</th><th>Στόχος</th><th>Επίτευξη</th></tr></thead><tbody>${finalRows.map(x=>`<tr><td><strong>${x.brand}</strong></td><td>${euro(x.actual)}</td><td>${euro(x.lyActual)}</td><td><span class="pill ${x.growth>=0?'sales-pos':'neg'}">${euro(x.growth)}</span></td><td><span class="pill ${x.growthPct>=0?'sales-pos':'neg'}">${signedPct(x.growthPct)}</span></td><td><span class="pill target-pos">${signedPct(x.targetGrowthPct)}</span></td><td><span class="target-text">${euro(x.initialTarget)}</span></td><td><span class="pill ${achClass(x.achInitial)}">${plainPct(x.achInitial)}</span></td></tr>`).join('')}<tr class="total-row"><td><strong>ΣΥΝΟΛΟ</strong></td><td>${euro(total.actual)}</td><td>${euro(total.lyActual)}</td><td><span class="pill ${total.growth>=0?'sales-pos':'neg'}">${euro(total.growth)}</span></td><td><span class="pill ${total.growthPct>=0?'sales-pos':'neg'}">${signedPct(total.growthPct)}</span></td><td><span class="pill target-pos">${signedPct(total.targetGrowthPct)}</span></td><td><span class="target-text">${euro(total.initialTarget)}</span></td><td><span class="pill ${achClass(total.achInitial)}">${plainPct(total.achInitial)}</span></td></tr></tbody></table>`; panel.classList.remove('hidden');}
+function renderCategoryTable(byCat,total){document.getElementById('categoryTable').innerHTML=`<table><thead><tr><th>Κατηγορία</th><th>Πωλήσεις</th><th>Πωλήσεις πέρυσι</th><th>Ανάπτυξη €</th><th>Ανάπτυξη %</th><th>Στόχος ανάπτυξης %</th><th>Στόχος</th><th>Επίτευξη</th></tr></thead><tbody>${byCat.map(x=>`<tr><td><strong>${x.category}</strong></td><td>${euro(x.actual)}</td><td>${euro(x.lyActual)}</td><td><span class="pill ${x.growth>=0?'sales-pos':'neg'}">${euro(x.growth)}</span></td><td><span class="pill ${x.growthPct>=0?'sales-pos':'neg'}">${signedPct(x.growthPct)}</span></td><td><span class="pill target-pos">${signedPct(x.targetGrowthPct)}</span></td><td><span class="target-text">${euro(x.initialTarget)}</span></td><td><span class="pill ${achClass(x.achInitial)}">${plainPct(x.achInitial)}</span></td></tr>`).join('')}<tr class="total-row"><td><strong>ΣΥΝΟΛΟ</strong></td><td>${euro(total.actual)}</td><td>${euro(total.lyActual)}</td><td><span class="pill ${total.growth>=0?'sales-pos':'neg'}">${euro(total.growth)}</span></td><td><span class="pill ${total.growthPct>=0?'sales-pos':'neg'}">${signedPct(total.growthPct)}</span></td><td><span class="pill target-pos">${signedPct(total.targetGrowthPct)}</span></td><td><span class="target-text">${euro(total.initialTarget)}</span></td><td><span class="pill ${achClass(total.achInitial)}">${plainPct(total.achInitial)}</span></td></tr></tbody></table>`}
+function renderHeatmap(){const leaves=new Set(expandPharmacySelection(state.pharmacies)); const cats=state.categories; const table=`<table><thead><tr><th>Κατηγορία</th>${monthNames.map(m=>`<th>${m}</th>`).join('')}</tr></thead><tbody>${cats.map(category=>{const tds=monthNames.map(month=>{const rows=DATA.filter(r=>r.year==state.year&&leaves.has(r.pharmacy)&&r.category===category&&r.month===month); const agg=aggregateRows(rows); return `<td class="hm" style="background:${heatColor(agg.achInitial)}">${plainPct(agg.achInitial)}</td>`}).join(''); return `<tr><td><strong>${category}</strong></td>${tds}</tr>`}).join('')}</tbody></table>`; document.getElementById('heatmap').innerHTML=table;}
+function monthlySeries(){const leaves=new Set(expandPharmacySelection(state.pharmacies)); return monthNames.map(month=>{const rows=DATA.filter(r=>r.year==state.year&&leaves.has(r.pharmacy)&&state.categories.includes(r.category)&&r.month===month); return {month,...aggregateRows(rows)}})}
+function renderTrend(){const series=monthlySeries(); const chartData=(state.view==='period'?series.filter(x=>state.months.includes(x.month)):series.slice(0,lastMonthIndex()+1)); document.getElementById('trendScopeBadge').textContent=`Πορεία: ${state.view==='period'?'Επιλεγμένοι μήνες':'YTD έως '+monthNames[lastMonthIndex()]}`; const w=920,h=340,p=40; const xs=i=>p + (chartData.length===1?0:(i*(w-2*p)/(chartData.length-1))); let values=[]; if(state.trendMode==='compare') values=[...chartData.map(x=>x.initialTarget),...chartData.map(x=>x.actual)]; if(state.trendMode==='ach') values=chartData.map(x=>x.achInitial*100); if(state.trendMode==='var') values=chartData.map(x=>x.varInitial); if(state.trendMode==='growth') values=chartData.map(x=>x.growthPct*100); const min=Math.min(...values,0), max=Math.max(...values,1); const y=v=> h-p-((v-min)/(max-min||1))*(h-2*p); const line=(vals,color)=>vals.map((v,i)=>`${i?'L':'M'} ${xs(i)} ${y(v)}`).join(' '); const circles=(vals,color,formatter)=>vals.map((v,i)=>`<g><circle cx="${xs(i)}" cy="${y(v)}" r="4.5" fill="${color}"/><text x="${xs(i)}" y="${y(v)-10}" text-anchor="middle" font-size="11" fill="#5f7488">${formatter(v)}</text></g>`).join(''); let paths='',legend=''; if(state.trendMode==='compare'){ const targetVals=chartData.map(x=>x.initialTarget), actualVals=chartData.map(x=>x.actual); paths=`<path d="${line(targetVals,'#1f9d67')}" fill="none" stroke="#1f9d67" stroke-width="3"/><path d="${line(actualVals,'#2f80ed')}" fill="none" stroke="#2f80ed" stroke-width="3"/>${circles(targetVals,'#1f9d67',v=>euro(v).replace('€',''))}${circles(actualVals,'#2f80ed',v=>euro(v).replace('€',''))}`; legend=`<div class="legend-line"><span class="swatch-line swatch-initial"></span> Στόχος</div><div class="legend-line"><span class="swatch-line swatch-actual"></span> Πωλήσεις</div>`; }
+ else if(state.trendMode==='ach'){ const vals=chartData.map(x=>x.achInitial*100); paths=`<path d="${line(vals,'#d98a00')}" fill="none" stroke="#d98a00" stroke-width="3"/>${circles(vals,'#d98a00',v=>v.toFixed(1).replace('.',',')+'%')}`; legend=`<div class="legend-line"><span class="swatch-line swatch-ach"></span> Επίτευξη</div>`; }
+ else if(state.trendMode==='var'){ const vals=chartData.map(x=>x.varInitial); paths=`<path d="${line(vals,'#d64545')}" fill="none" stroke="#d64545" stroke-width="3"/>${circles(vals,'#d64545',v=>Math.round(v/1000)+'k')}`; legend=`<div class="legend-line"><span class="swatch-line swatch-var"></span> Διαφορά €</div>`; }
+ else { const vals=chartData.map(x=>x.growthPct*100); paths=`<path d="${line(vals,'#2f80ed')}" fill="none" stroke="#2f80ed" stroke-width="3"/>${circles(vals,'#2f80ed',v=>(v>0?'+':'')+v.toFixed(1).replace('.',',')+'%')}`; legend=`<div class="legend-line"><span class="swatch-line swatch-growth"></span> Ανάπτυξη %</div>`; }
+ const grid=[0,.25,.5,.75,1].map(t=>{const vy=min+(max-min)*t; return `<g><line x1="${p}" y1="${y(vy)}" x2="${w-p}" y2="${y(vy)}" stroke="#e6eef7"/><text x="10" y="${y(vy)+4}" font-size="11" fill="#789">${state.trendMode==='compare'?Math.round(vy/1000)+'k':state.trendMode==='var'?Math.round(vy/1000)+'k':(vy.toFixed(0)+'%')}</text></g>`}).join(''); const xlabels=chartData.map((d,i)=>`<text x="${xs(i)}" y="${h-10}" text-anchor="middle" font-size="11" fill="#789">${d.month}</text>`).join(''); document.getElementById('trendLegend').innerHTML=legend; document.getElementById('trendChart').innerHTML=`<svg viewBox="0 0 ${w} ${h}" class="trend-svg">${grid}${paths}${xlabels}</svg>`; const best=[...chartData].sort((a,b)=>b.achInitial-a.achInitial)[0], worst=[...chartData].sort((a,b)=>a.achInitial-b.achInitial)[0], first=chartData[0], last=chartData[chartData.length-1]; document.getElementById('trendMeta').innerHTML=`<div class="trend-stat"><div class="t-label">Καλύτερος μήνας</div><div class="t-value">${best.month}</div><div class="small">${plainPct(best.achInitial)}</div></div><div class="trend-stat"><div class="t-label">Ασθενέστερος μήνας</div><div class="t-value">${worst.month}</div><div class="small">${plainPct(worst.achInitial)}</div></div><div class="trend-stat"><div class="t-label">Πρώτος → τελευταίος</div><div class="t-value">${signedPct((last.actual/first.actual)-1)}</div><div class="small">${first.month} → ${last.month}</div></div><div class="trend-stat"><div class="t-label">Τελευταίος μήνας</div><div class="t-value">${last.month}</div><div class="small">Πωλήσεις ${euro(last.actual)}</div></div>`; }
+function renderRevision(byCat,total){
+  const sorted=[...byCat].sort((a,b)=>b.actual-a.actual);
+  document.getElementById('revKpiGrowthPct').textContent=signedPct(total.growthPct);
+  document.getElementById('revKpiActual').textContent=euro(total.actual);
+  document.getElementById('revKpiGrowthEuro').textContent=euro(total.growth);
+  document.getElementById('revKpiTargetChangePct').textContent=total.initialTarget?signedPct(total.targetChange/total.initialTarget):'—';
+  document.getElementById('revKpiRevised').textContent=euro(total.revisedTarget);
+  document.getElementById('revKpiInitial').textContent=euro(total.initialTarget);
+  document.getElementById('revKpiAchRevised').textContent=plainPct(total.achRevised);
+  document.getElementById('revKpiAchActual').textContent=euro(total.actual);
+  document.getElementById('revKpiVarRevised').textContent=euro(total.varRevised);
+
+  const maxSales=Math.max(...sorted.map(x=>x.actual),1);
+  const maxTarget=Math.max(...sorted.map(x=>Math.max(x.initialTarget,x.revisedTarget,x.actual)),1);
+  document.getElementById('revisionPerformanceChart').innerHTML = sorted.map(x=>`<div class="cat-strip"><div><div class="cat-head"><div class="cat-name">${x.category}</div><div class="cat-drill">Αναθεώρηση</div></div></div><div><div class="cat-sales">${euro(x.actual)}</div><div class="cat-sales-sub">Πωλήσεις</div><div class="share-wrap"><div class="share-top"><span>Μερίδιο</span><strong>${plainPct(total.actual?x.actual/total.actual:0)}</strong></div><div class="share-track"><div class="share-fill" style="width:${(x.actual/maxSales)*100}%"></div></div></div></div><div><div class="small">Αρχικός · Νέος · Πωλήσεις</div><div class="share-track" style="height:12px;margin-top:6px"><div class="share-fill" style="width:${x.initialTarget/maxTarget*100}%;background:#aac0d6"></div></div><div class="share-track" style="height:12px;margin-top:6px"><div class="share-fill" style="width:${x.revisedTarget/maxTarget*100}%;background:#7fcf9b"></div></div><div class="share-track" style="height:12px;margin-top:6px"><div class="share-fill" style="width:${x.actual/maxTarget*100}%;background:#2f80ed"></div></div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><span class="pill neu">Αρχικός ${euro(x.initialTarget)}</span><span class="pill target-pos">Νέος ${euro(x.revisedTarget)}</span><span class="pill ${klass(x.targetChange)}">Μεταβολή ${total.initialTarget?signedPct(x.targetChange/x.initialTarget):'—'}</span></div></div><div class="ach-metric"><div class="big ach-big ${achClass(x.achRevised)}">${plainPct(x.achRevised)}</div><div class="small">Επίτευξη νέου</div></div></div>`).join('') + `<div class="cat-strip total"><div><div class="cat-name">ΣΥΝΟΛΟ</div></div><div><div class="cat-sales">${euro(total.actual)}</div><div class="cat-sales-sub">Πωλήσεις</div><div class="share-wrap"><div class="share-top"><span>Μερίδιο</span><strong>${plainPct(1)}</strong></div><div class="share-track"><div class="share-fill" style="width:100%"></div></div></div></div><div><div class="small">Αρχικός · Νέος · Πωλήσεις</div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><span class="pill neu">Αρχικός ${euro(total.initialTarget)}</span><span class="pill target-pos">Νέος ${euro(total.revisedTarget)}</span><span class="pill ${klass(total.targetChange)}">Μεταβολή ${total.initialTarget?signedPct(total.targetChange/total.initialTarget):'—'}</span></div></div><div class="ach-metric"><div class="big ach-big ${achClass(total.achRevised)}">${plainPct(total.achRevised)}</div><div class="small">Επίτευξη νέου</div></div></div>`;
+
+  document.getElementById('revisionTable').innerHTML=`<table><thead><tr><th>Κατηγορία</th><th>Πωλήσεις</th><th>Αρχικός στόχος</th><th>Νέος στόχος</th><th>Μεταβολή στόχου</th><th>Διαφορά από νέο</th><th>Επίτευξη νέου</th></tr></thead><tbody>${sorted.map(x=>`<tr><td><strong>${x.category}</strong></td><td>${euro(x.actual)}</td><td>${euro(x.initialTarget)}</td><td><span class="target-text">${euro(x.revisedTarget)}</span></td><td><span class="pill ${klass(x.targetChange)}">${euro(x.targetChange)} · ${x.initialTarget?signedPct(x.targetChange/x.initialTarget):'—'}</span></td><td><span class="pill ${klass(x.varRevised)}">${euro(x.varRevised)}</span></td><td><span class="pill ${achClass(x.achRevised)}">${plainPct(x.achRevised)}</span></td></tr>`).join('')}<tr class="total-row"><td><strong>ΣΥΝΟΛΟ</strong></td><td>${euro(total.actual)}</td><td>${euro(total.initialTarget)}</td><td><span class="target-text">${euro(total.revisedTarget)}</span></td><td><span class="pill ${klass(total.targetChange)}">${euro(total.targetChange)} · ${total.initialTarget?signedPct(total.targetChange/total.initialTarget):'—'}</span></td><td><span class="pill ${klass(total.varRevised)}">${euro(total.varRevised)}</span></td><td><span class="pill ${achClass(total.achRevised)}">${plainPct(total.achRevised)}</span></td></tr></tbody></table>`;
+}
+function render(){syncSelectors(); syncButtons(); const rows=filteredRows(); const total=aggregateRows(rows); const cats=byCategory(rows); renderScope(total); renderMainKpis(total); renderPerformance(cats,total); renderBrandDrill(rows); renderCategoryTable(cats,total); renderHeatmap(); renderTrend(); renderRevision(cats,total)}
+function clearFocus(){state.focusCategory=null; render()} window.clearFocus=clearFocus;
+
+els.pharmacy.addEventListener('change',()=>{const vals=selectedOptions(els.pharmacy); if(vals.length) state.pharmacies=vals; syncSelectors(); render()});
+els.year.addEventListener('change',e=>{state.year=e.target.value; render()});
+els.months.addEventListener('change',()=>{const vals=selectedOptions(els.months); if(vals.length) state.months=vals; syncSelectors(); render()});
+els.categories.addEventListener('change',()=>{const vals=selectedOptions(els.categories); if(vals.length) state.categories=vals; if(state.focusCategory && !state.categories.includes(state.focusCategory)) state.focusCategory=null; syncSelectors(); render()});
+els.viewPeriod.addEventListener('click',()=>{state.view='period'; render()}); els.viewYtd.addEventListener('click',()=>{state.view='ytd'; render()});
+els.pageMainBtn.addEventListener('click',()=>{state.page='main'; render()}); els.pageRevisionBtn.addEventListener('click',()=>{state.page='revision'; render()});
+els.trendModeCompare.addEventListener('click',()=>{state.trendMode='compare'; render()}); els.trendModeAch.addEventListener('click',()=>{state.trendMode='ach'; render()}); els.trendModeVar.addEventListener('click',()=>{state.trendMode='var'; render()}); els.trendModeGrowth.addEventListener('click',()=>{state.trendMode='growth'; render()});
+document.getElementById('allMonthsBtn').addEventListener('click',()=>{state.months=[...monthNames]; render()}); document.getElementById('q1Btn').addEventListener('click',()=>{state.months=['Ιαν','Φεβ','Μαρ']; render()}); document.getElementById('q2Btn').addEventListener('click',()=>{state.months=['Απρ','Μαϊ','Ιουν']; render()}); document.getElementById('q3Btn').addEventListener('click',()=>{state.months=['Ιουλ','Αυγ','Σεπ']; render()}); document.getElementById('q4Btn').addEventListener('click',()=>{state.months=['Οκτ','Νοε','Δεκ']; render()}); document.getElementById('h1Btn').addEventListener('click',()=>{state.months=monthNames.slice(0,6); render()}); document.getElementById('h2Btn').addEventListener('click',()=>{state.months=monthNames.slice(6,12); render()});
+document.getElementById('allCategoriesBtn').addEventListener('click',()=>{state.categories=[...categoryList]; render()}); document.getElementById('commercialCoreBtn').addEventListener('click',()=>{state.categories=[...coreSet]; if(state.focusCategory && !state.categories.includes(state.focusCategory)) state.focusCategory=null; render()});
+document.getElementById('resetBtn').addEventListener('click',()=>{Object.assign(state,{pharmacies:['GROUP::ΙΚΕ 1'],year:'2026',months:['Ιαν','Φεβ','Μαρ'],categories:[...coreSet],view:'period',page:'main',trendMode:'compare',focusCategory:null}); render()});
+document.getElementById('brandCloseBtn').addEventListener('click',()=>clearFocus());
+fillSelectors(); render();
+</script>
+</body>
+</html>
